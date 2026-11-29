@@ -43,7 +43,8 @@ Out of scope: privileged server operations, service keys, code and log access, a
   `plugins/answering-service-care`. From an organization that isn't Verified, the
   directory accepts only Markdown, JSON, images and the license in that folder, and
   refuses a version where a file names an image, so scripts, tests and AGENTS.md stay
-  outside it.
+  outside it. The one exception is the `icon` field in the plugin's
+  `.claude-plugin/plugin.json`, which the directory reads for the listing logo.
 
 ## ChatGPT
 

@@ -5,7 +5,8 @@ metadata, MCP configuration, and skills. Keep **one shared** skills tree, in
 `plugins/answering-service-care/skills/`. That folder is the Claude plugin and
 what the Claude directory scans: keep only Markdown, JSON, the logo PNG and the
 license there, with no scripts, no AGENTS.md or CLAUDE.md, and no file that names
-the logo (`tests/test_package.py` checks this).
+the logo except the `icon` field in `.claude-plugin/plugin.json`, which the directory
+reads for the listing logo (`tests/test_package.py` checks this).
 Do not put customer skills under `claude/` or `chatgpt/` independently.
 
 - Never put credentials, tokens, signing keys, production customer data,
