@@ -36,6 +36,11 @@ memberships and line permissions; a skill never grants access. Never select anot
 or identity to bypass denial. Ask for confirmation before consequential writes
 and verify the action's returned result.
 
+A search covers only the accounts this login can see. When it finds nothing, say
+which accounts were searched (the reply's `note` lists them, when it has one) and
+that the account owner or Answering Service Care can give access to another account. Never say a
+business has no messages or doesn't exist because a search came back empty.
+
 For documentation questions, use `search_resources` and `read_resource_page`
 if the connected server exposes them. Cite the help-center page you read.
 
