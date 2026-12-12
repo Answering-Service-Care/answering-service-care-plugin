@@ -27,6 +27,23 @@ Try asking: "What came in overnight that needs action?", "Who's on call tonight?
 | `account-and-access` | Shows who has portal access, the contacts directory and the account's lines |
 | `billing-handoff` | Shows your balance and the secure link to pay in the Client Portal |
 
+## Install
+
+In Claude Code, install the plugin from its marketplace:
+
+```text
+/plugin install answering-service-care --marketplace Answering-Service-Care/answering-service-care-plugin
+```
+
+For older Claude Code versions, add the marketplace first:
+
+```text
+/plugin marketplace add Answering-Service-Care/answering-service-care-plugin
+/plugin install answering-service-care@answering-service-care
+```
+
+Then sign in with your Client Portal login when Claude asks.
+
 ## Your data and permissions
 
 - Each person connects with their own login and gets the same access they have in
