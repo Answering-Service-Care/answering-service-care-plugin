@@ -6,9 +6,10 @@ one, so the ChatGPT package is built without the billing-handoff skill:
 OpenAI's commerce rules don't allow a link to pay a service bill. The router
 skill's billing row is dropped for the same reason. Claude keeps both.
 
-Skills and the logo live in the Claude plugin folder
-(plugins/answering-service-care/) and keep their skills/ and assets/ paths in
-the ZIP.
+Skills live in the Claude plugin folder (plugins/answering-service-care/) and
+keep their skills/ paths in the ZIP. The logo is the Claude plugin's icon
+(.claude-plugin/icon.png) and goes into the ZIP as assets/logo.png, the path
+plugin.json names.
 
 Usage: python3 scripts/build_chatgpt_package.py [output.zip]
 """
@@ -24,6 +25,9 @@ ROUTER_SKILL = "skills/answering-service-care/SKILL.md"
 # listing assets (assets/) are added below.
 TOP_LEVEL = ["plugin.json", "mcp.json", "LICENSE"]
 PLUGIN_DIR = ROOT / "plugins" / "answering-service-care"
+# The Claude icon, shipped in the ZIP as the ChatGPT listing logo.
+ICON = ".claude-plugin/icon.png"
+LOGO = "assets/logo.png"
 
 
 def package_files():
@@ -32,9 +36,7 @@ def package_files():
     for path in sorted((PLUGIN_DIR / "skills").rglob("*")):
         if path.is_file() and path.relative_to(PLUGIN_DIR / "skills").parts[0] not in EXCLUDED_SKILLS:
             files.append((path, path.relative_to(PLUGIN_DIR).as_posix()))
-    assets = PLUGIN_DIR / "assets"
-    if assets.is_dir():
-        files.extend((p, p.relative_to(PLUGIN_DIR).as_posix()) for p in sorted(assets.rglob("*")) if p.is_file())
+    files.append((PLUGIN_DIR / ICON, LOGO))
     return files
 
 
