@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Answering-Service-Care/client-portal",
+  "title": "Answering Service Care Client Portal",
+  "description": "Messages, To Dos and on-call schedules from Answering Service Care, with your Client Portal login.",
+  "version": "1.0.0",
+  "websiteUrl": "https://answeringservicecare.com/docs/ai/ask-asc-and-mcp/mcp",
+  "repository": { "url": "https://github.com/Answering-Service-Care/answering-service-care-plugin", "source": "github" },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Answering-Service-Care/answering-service-care-plugin/main/plugins/answering-service-care/.claude-plugin/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://mcp.answeringservicecare.com/api/v2/mcp" }]
+}

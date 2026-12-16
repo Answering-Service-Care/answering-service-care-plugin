@@ -75,3 +75,13 @@ live sign-in test or a directory approval. See the
 - Never commit service keys, reviewer credentials or real customer data.
 - One skills tree: no platform-specific copies of a skill.
 
+
+## MCP Registry
+
+`server.json` is the customer connector's entry in the official MCP Registry
+(`io.github.Answering-Service-Care/client-portal`). The public research server
+(`com.answeringservicecare/public`) is published separately, and the offline
+checks fail if this file ever names it. When the connector address, title or
+description changes, raise the `version`, merge to `main`, then run **Publish
+Answering Service Care to the MCP Registry** from the Actions tab. It signs in
+with GitHub's own identity token, so it needs no secret.
