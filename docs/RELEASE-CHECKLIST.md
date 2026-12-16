@@ -35,7 +35,8 @@
 - [x] ChatGPT listing: subtitle within 30 characters, support URL, no billing
       in the listing text; `scripts/build_chatgpt_package.py` builds the ZIP
       without `billing-handoff`.
-- [x] ChatGPT listing logo: `assets/logo.png`, the connector's 512 px icon.
+- [x] ChatGPT listing logo: `assets/logo.png` in the ZIP, built from the Claude
+      icon `.claude-plugin/icon.png`, the connector's 512 px icon.
 - [ ] ChatGPT listing: a demo video URL.
 - [ ] ChatGPT domain check: serve the portal's token at
       `/.well-known/openai-apps-challenge` on mcp.answeringservicecare.com

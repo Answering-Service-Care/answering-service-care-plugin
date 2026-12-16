@@ -45,7 +45,7 @@ def check():
     cmcp = read_json(f"{PLUGIN}/.mcp.json")
     pmcp = read_json("mcp.json")
     assert claude["name"] == portable["name"] == EXPECTED_NAME
-    assert claude["icon"] == "./assets/logo.png"
+    assert claude["icon"] == "./.claude-plugin/icon.png"
     assert (PLUGIN_DIR / claude["icon"]).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n", "icon must be a PNG"
     assert claude["version"] == portable["version"]
     listed = marketplace["plugins"]
@@ -75,7 +75,8 @@ def check():
     assert len(listing["defaultPrompt"]) <= 3
     assert all(len(p) <= 128 for p in listing["defaultPrompt"])
     assert claude["privacyPolicyUrl"] == listing["privacyPolicyURL"]
-    logo = PLUGIN_DIR / listing["logo"]
+    assert listing["logo"] == "./assets/logo.png"  # in the ZIP; the build copies the icon there
+    logo = PLUGIN_DIR / claude["icon"]
     width, height = struct.unpack(">II", logo.read_bytes()[16:24])
     assert logo.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n" and width == height >= 48, (width, height)
     for key in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):

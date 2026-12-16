@@ -16,7 +16,7 @@ Keep this repository limited to authenticated customer workflows. Do not add unr
 | `plugin.json` | Portable Agent Plugins manifest, including the ChatGPT listing |
 | `mcp.json` | Portable connector configuration with the sign-in declaration |
 | `plugins/answering-service-care/skills/` | One shared source of skills for Claude and ChatGPT |
-| `plugins/answering-service-care/assets/logo.png` | ChatGPT listing logo: the 512 px icon the connector already serves |
+| `plugins/answering-service-care/.claude-plugin/icon.png` | Claude directory icon and ChatGPT listing logo (the build ships it as `assets/logo.png`): the 512 px icon the connector already serves |
 | `scripts/build_chatgpt_package.py` | Builds the ChatGPT upload ZIP |
 | `docs/` | Review test cases and the release checklist |
 | `tests/` | Offline structure and safety checks |
