@@ -93,4 +93,7 @@ record, and update the secret.
 
 The entry was first published on December 16, 2026 as
 `io.github.Answering-Service-Care/client-portal`, before the domain key was
-available. That entry is deprecated in favour of the one above.
+available. Retire it, or any other old `io.github.Answering-Service-Care` entry, with
+**Retire an old MCP Registry entry** from the Actions tab. That workflow signs in
+with GitHub's own identity token, which is what published the old entry; a
+personal `mcp-publisher login github` gets a 403 for org entries.
