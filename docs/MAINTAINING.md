@@ -79,9 +79,18 @@ live sign-in test or a directory approval. See the
 ## MCP Registry
 
 `server.json` is the customer connector's entry in the official MCP Registry
-(`io.github.Answering-Service-Care/client-portal`). The public research server
+(`com.answeringservicecare/client-portal`). The public research server
 (`com.answeringservicecare/public`) is published separately, and the offline
 checks fail if this file ever names it. When the connector address, title or
 description changes, raise the `version`, merge to `main`, then run **Publish
-Answering Service Care to the MCP Registry** from the Actions tab. It signs in
-with GitHub's own identity token, so it needs no secret.
+Answering Service Care to the MCP Registry** from the Actions tab.
+
+The workflow signs in with the answeringservicecare.com domain key: the
+`v=MCPv1` TXT record on answeringservicecare.com holds the public key, and the
+repository secret `MCP_REGISTRY_PRIVATE_KEY` holds the private key as hex.
+Never commit the key. If it is lost, generate a new pair, replace the TXT
+record, and update the secret.
+
+The entry was first published on December 16, 2026 as
+`io.github.Answering-Service-Care/client-portal`, before the domain key was
+available. That entry is deprecated in favour of the one above.
