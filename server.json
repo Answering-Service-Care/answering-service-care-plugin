@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.Answering-Service-Care/client-portal",
+  "name": "com.answeringservicecare/client-portal",
   "title": "Answering Service Care Client Portal",
   "description": "Messages, To Dos and on-call schedules from Answering Service Care, with your Client Portal login.",
   "version": "1.0.0",

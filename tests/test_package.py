@@ -101,7 +101,7 @@ def check():
     # The public research server is published separately; this repo's registry entry
     # is only ever the customer connector.
     server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
-    assert server["name"] == "io.github.Answering-Service-Care/client-portal", server["name"]
+    assert server["name"] == "com.answeringservicecare/client-portal", server["name"]
     assert [r["url"] for r in server["remotes"]] == [EXPECTED_ENDPOINT], server["remotes"]
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
     assert "Kauneonga LLC" in license_text
