@@ -1,7 +1,7 @@
 {
   "name": "answering-service-care",
   "displayName": "Answering Service Care",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "description": "Check your Answering Service Care messages, set up follow-up To Dos, update who's on call and how they're reached, and see your balance with a secure link to pay in the Client Portal.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
@@ -9,6 +9,7 @@
     "url": "https://answeringservicecare.com/"
   },
   "homepage": "https://answeringservicecare.com/",
+  "repository": "https://github.com/Answering-Service-Care/answering-service-care-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://answeringservicecare.com/privacy-policy/",
   "keywords": [
