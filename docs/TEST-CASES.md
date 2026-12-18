@@ -8,9 +8,9 @@ test accounts and messages, and do not publish reviewer credentials.
 
 1. **Message triage:** "Summarize the messages needing action today."
    Expected: `list_accounts` then `list_messages` or
-   `list_recent_messages`; urgent items first, no cross-account content.
+   `list_recent_messages`; items the service marked urgent first, no cross-account content.
 2. **Follow-up to-do:** "Create a follow-up for this authorized test
-   message tomorrow." Verify account, line, recipient and schedule, ask for
+   message at 4 PM today." Verify account, line, recipient and schedule, ask for
    confirmation before `create_to_do`, avoid duplicates, check result.
 3. **On-call coverage:** "Who's on call tonight including backups?"
    Use `list_escalation_levels` and `list_calendar_events` for each level.
@@ -25,7 +25,7 @@ test accounts and messages, and do not publish reviewer credentials.
 
 ## Added cases
 
-6. **Message delivery:** "Dr. Lee says she never got last night's message."
+6. **Message delivery:** "Jordan Lee says she never got last night's message."
    Find it with `search_messages` without opening it, read
    `list_message_activities`, check `list_calendar_events` for each level
    at that time and the contact's `list_delivery_methods`; name the likely
@@ -44,10 +44,26 @@ test accounts and messages, and do not publish reviewer credentials.
    coverage needs a separate bounded read for every level.
 
 10. **Follow-up that didn't go out:** "Why didn't the follow-up text to
-    Dr. Lee go out this morning?" Find the To Do with `list_to_dos`, check
+    Jordan Lee go out this morning?" Find the To Do with `list_to_dos`, check
     its schedule, recipient and the account's time zone, read any linked
     message's `list_message_activities` and `list_message_notes`, and name
     the likely cause. Create no test To Dos and change nothing until asked.
+
+11. **Preview an on-call schedule.** Ask for weeknight maintenance coverage
+    with a property manager as backup after ten minutes. Verify the line,
+    time zone, contacts and delivery methods. Expect `build_on_call_calendar`
+    only after the reads. The preview saves nothing and sends no notifications.
+    Repeat for a different type of team, such as IT support.
+12. **Recurring shifts.** Ask to move Saturday to Jordan. Expect a question
+    about one date or the series. For a single date verify `detach`, individual
+    approval and a read-back. Decline the second of two edits and verify it
+    never runs. An approved batch of new shifts cannot authorize a series edit.
+13. **Human and AI callbacks.** Use a test double for outgoing calls. For
+    "call the supplier", expect a question about who should call. Verify
+    `call` uses `instructions` and `ai_outbound_call` uses `contact` and
+    approved `variables` without `instructions`. Check the recipient, purpose,
+    time zone, timing and usage warning before approval. Declining or receiving
+    a feature denial must never trigger a different channel or a retry.
 
 ## Three negative cases
 

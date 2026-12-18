@@ -1,9 +1,9 @@
 ---
 name: oncall-changes
-description: Make day-to-day changes to who is on call - cover time off, swap two shifts, add or move a shift, change one date or every date of a repeating shift, add many shifts at once, set the line's standard shift times, and see, copy or edit escalation levels. Also answers "who's on call tonight". Use when you want to change your on-call schedule or check who is covering.
+description: Preview an on-call schedule for any team or make changes to who is on call - cover time off, swap two shifts, add or move a shift, change one date or every date of a repeating shift, add many shifts at once, set the line's standard shift times, and see, copy or edit escalation levels. Also answers "who's on call tonight". Use when you want to change your on-call schedule or check who is covering.
 ---
 
-# Change the on-call schedule
+# Preview or change the on-call schedule
 
 This skill covers everyday on-call shifts and escalation-level management
 where a customer's membership grants Calendar Management access. Changes to
@@ -28,34 +28,56 @@ configuration, explain the impact, obtain confirmation, and verify the result.
    picks another level. A shift with no `delivery_method_instructions` reaches no one:
    say so.
 
+## Preview an on-call schedule
+
+Use `build_on_call_calendar` to draft coverage for any team. Ask which line,
+time zone, dates, hours, primary and backup contacts, delivery methods and
+escalation delays to use. For example, a property management team might ask
+for maintenance to cover weeknights from 6 PM to 6 AM and the property
+manager to take over after 10 minutes.
+
+Verify existing contacts with `list_calendar_contacts` on that line and
+delivery details with `list_delivery_method_reference_data`. Show who is
+first, who backs them up, how each person is reached and any gaps. This
+preview saves nothing and sends no notifications. Its references are
+placeholders. Stop after showing the draft unless the user asks to save it.
+
+For a new setup, show the impact and get approval before writing. Create
+levels from the last backup to the primary so each can point to the next
+saved level. Reuse verified contacts or add approved contacts and delivery
+methods before shifts. Use only returned IDs and verify each saved record.
+Approval of the draft does not authorize individual shift changes.
+
 ## Making a change
 
-Always in this order:
-
-1. **Reference data first.** `list_calendar_event_reference_data` for shifts and
-   `list_calendar_contact_reference_data` for people. Use only ids these return; ids
-   belong to one phone line and mean nothing on another.
-2. **Read the current shifts** for the dates involved, so you change the right one.
-3. **Say the change in plain words**: who, which level, from when to when, and whether it
-   is one shift or the whole repeating series. Wait for a yes.
-4. **Make it**, then read the calendar again for that window and confirm it shows what
-   was asked.
+1. Check Calendar Management access. Use `list_calendar_event_reference_data`
+   and `list_calendar_contacts` for the selected line. Use only a delivery
+   method that belongs to the selected contact.
+2. Read the affected shifts for each level. Clarify whether a change applies
+   to one occurrence or the series. Show the line, contact, level, delivery
+   methods, dates, times, time zone and recurrence before and after.
+3. Get individual approval before each `create_calendar_event` call, even
+   for a new shift. Never group these calls under one approval. Both
+   `detach` and `change_child_duration` change the original repeating series.
+   Confirm other changes before making them too.
+4. Verify the affected dates and levels with `list_calendar_events` after
+   each change. Stop and report any unexpected result before continuing.
 
 | Request | How |
 |---|---|
 | Cover time off | One date of a repeating shift: change only that date (see below). Otherwise add a shift for the person covering with `create_calendar_event` |
-| Swap two shifts | Confirm both changes before making either. If only one succeeds, tell the user immediately and do not imply the swap is complete |
+| Swap two shifts | Show both changes and the risk of a partial swap first. Get separate approval for each change. If only one succeeds, report the actual coverage and stop |
 | Change a repeating shift | Ask whether it's only that date or every date, then follow "One date of a repeating shift" below. Never assume the series |
 | Put the same shift on another level | `copy_calendar_event` with the levels to copy it to |
 | Repeat a week, or add many shifts | See "Several shifts at once" below |
 | Remove shifts | `delete_calendar_event` for one, `delete_calendar_events` for several. Read back exactly what will go |
 | Add a person | `create_calendar_contact`, at least one way to reach them (see `contact-delivery`), then give them shifts |
-| Set up on-call from scratch | `build_on_call_calendar` drafts the levels, people and shifts from a plain description and saves nothing. Show the plan, get a yes, then create the levels, the people, how they're reached, and the shifts, in that order |
+| Plan a new rotation | See "Preview an on-call schedule" above |
 | Escalation levels | See "Escalation levels" below |
 
 ## One date of a repeating shift
 
-"Move Saturday's shift to Dr. Patel" can mean this Saturday or every Saturday. Ask which
+"Move Saturday's shift to Riley Brooks" can mean this Saturday or every Saturday. Ask which
 before changing anything, unless the person already said ("only this Saturday", "every
 Saturday").
 
@@ -81,26 +103,25 @@ with `stop_repeating` set to true.
 
 ## Several shifts at once
 
-For more than a few shifts, such as a month of nights or next week's copy of this week:
+Use this only for new shifts, such as a month of nights. Never use it
+to edit an existing shift or detach an occurrence.
 
 1. Build the list: who, which level, and each shift's start and end in the line's time
    zone. A shift named after one of the line's standard shifts takes that shift's hours.
-2. `preview_calendar_events` shows the list day by day for each level and saves nothing.
-   If the person saves it from the preview, it's done: don't save it again.
-3. On a yes in the chat, `create_calendar_events` with the same list. It saves all of
-   them or none: if any shift is refused, fix those and send the whole list again.
-4. Read the calendar back for the whole range, for every level involved, and compare
-   every saved shift with the confirmed list. Report any that are missing or different,
-   and fix them before saying it's done.
-
-If `preview_calendar_events` or `create_calendar_events` isn't in your tool list yet,
-show the list in the chat, get one yes, and add the shifts one at a time with
-`create_calendar_event`.
+2. If available, `preview_calendar_events` shows the proposed shifts by day
+   and level. Otherwise show the same list in chat. If the user already saved
+   from the preview, verify the saved list and never send it again.
+3. With explicit approval for the exact list, use `create_calendar_events`
+   for those new shifts only. If the tool is unavailable, get individual
+   approval before each `create_calendar_event` call. Never treat approval
+   for a batch as permission for separate writes.
+4. Read every level back for the full date range. Report missing or different
+   shifts. Confirm any correction before retrying.
 
 ## Standard shift times
 
 `list_calendar_time_frames` shows the line's standard shifts, such as "Weeknight, 5:00
-PM to 8:00 AM the next day", so "Dr. Lee on weeknights December 1 to 4" gets the right
+PM to 8:00 AM the next day", so "Jordan Lee on weeknights December 1 to 4" gets the right
 hours. To change them, read the current list, edit it, and send the whole list back with
 `update_calendar_time_frames`: it replaces the saved list, so anything left out is
 removed. Show the old and new times and get a yes first. Shifts already on the calendar

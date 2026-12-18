@@ -5,7 +5,7 @@ Client Portal login, then ask about your messages, To Dos and who's on call, and
 the changes your login allows.
 
 Try asking: "What came in overnight that needs action?", "Who's on call tonight?" or
-"Move Saturday's shift from Dr. Lee to Dr. Patel."
+"Preview weekend coverage with maintenance first and the property manager as backup."
 
 ## What's included
 
@@ -18,9 +18,9 @@ Try asking: "What came in overnight that needs action?", "Who's on call tonight?
 |---|---|
 | `answering-service-care` | Picks the right skill for a request, and the order when a job needs several |
 | `setup` | Connects your account and checks what your login can reach |
-| `message-triage` | Separates the messages that need action now from the ones that can wait, acknowledges them, and records notes |
-| `follow-ups` | Lists, adds and closes To Dos, and finds out why a follow-up or callback didn't happen |
-| `oncall-changes` | Covers time off, swaps or moves shifts, adds many shifts at once, manages escalation levels, and answers who's on call |
+| `message-triage` | Reviews recorded urgency, callback deadlines and acknowledgment status, then helps with notes and updates |
+| `follow-ups` | Reviews, schedules and cancels texts, emails, human callbacks and eligible AI calls. Checks missed follow-ups |
+| `oncall-changes` | Previews coverage for any team, confirms individual shift changes, adds new shifts in batches and manages escalation levels |
 | `contact-delivery` | Updates how on-call people are reached: numbers, texts, email |
 | `message-delivery` | Traces a message that didn't arrive and finds the cause |
 | `coverage-check` | Finds gaps in upcoming on-call coverage |

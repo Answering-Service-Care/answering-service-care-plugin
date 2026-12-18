@@ -64,7 +64,14 @@ def check():
         assert servers[EXPECTED_NAME]["url"] == EXPECTED_ENDPOINT
     assert cmcp["mcpServers"][EXPECTED_NAME]["type"] == "http"
     assert pmcp["mcpServers"][EXPECTED_NAME]["type"] == "streamable-http"
-    assert pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]["type"] == "oauth"
+    auth = pmcp["mcpServers"][EXPECTED_NAME]["extensions"]["com.openai"]["auth"]
+    assert auth == {
+        "type": "oauth",
+        "authorizationUrl": "https://mcp.answeringservicecare.com/oauth/authorize",
+        "tokenUrl": "https://mcp.answeringservicecare.com/oauth/token",
+        "registrationUrl": "https://mcp.answeringservicecare.com/oauth/register",
+        "client": {"mode": "dcr"},
+    }
     assert "headers" not in pmcp["mcpServers"][EXPECTED_NAME], "Public submission rejects server headers"
 
     # ChatGPT listing limits, and no billing in the ChatGPT listing.
@@ -96,6 +103,7 @@ def check():
         assert re.search(r"(?m)^description:\s*\S", frontmatter), name
         assert len(frontmatter) < 1200, name
 
+    check_workflows(lambda name: (skills_dir / name / "SKILL.md").read_text(encoding="utf-8"))
     assert not (ROOT / "claude").exists(), "No duplicate platform-specific skills"
     assert not (ROOT / "chatgpt").exists(), "No duplicate platform-specific skills"
     # The public research server is published separately; this repo's registry entry
@@ -142,6 +150,21 @@ def check_directory_folder():
     assert not (ROOT / ".mcp.json").exists(), "Claude connector config lives in the plugin folder"
 
 
+def check_workflows(skill):
+    calendar = skill("oncall-changes")
+    assert "Preview an on-call schedule" in calendar
+    assert "preview saves nothing and sends no notifications" in calendar
+    assert "individual approval before each `create_calendar_event`" in calendar
+    assert "`detach` and `change_child_duration`" in calendar
+    assert "get one yes, and add the shifts one at a time" not in calendar
+    follow = skill("follow-ups")
+    assert "`call`" in follow and "`ai_outbound_call`" in follow
+    assert "Omit `instructions`" in follow and "`variables`" in follow
+    assert "explicit approval before each `create_to_do`" in follow
+    assert "Never switch" in follow and "configured assistant" in follow
+    assert "service explicitly flagged as urgent" in skill("message-triage")
+
+
 def check_chatgpt_package():
     sys.path.insert(0, str(ROOT / "scripts"))
     import build_chatgpt_package
@@ -157,6 +180,17 @@ def check_chatgpt_package():
             router = zf.read("skills/answering-service-care/SKILL.md").decode("utf-8")
             assert "billing-handoff" not in router
             assert "message-triage" in router
+            assert zf.testzip() is None
+            assert zf.read("mcp.json") == (ROOT / "mcp.json").read_bytes()
+
+            def skill(name):
+                return zf.read(f"skills/{name}/SKILL.md").decode("utf-8")
+
+            check_workflows(skill)
+            for name in skills - {"setup"}:
+                assert skill(name).startswith(f"---\nname: {name}\n")
+                assert "Decline healthcare workflows" in skill(name), name
+                assert "Dr. " not in skill(name), name
 
 
 if __name__ == "__main__":

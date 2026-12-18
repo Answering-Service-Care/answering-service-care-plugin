@@ -54,13 +54,13 @@ Out of scope: privileged server operations, service keys, code and log access, a
   link to pay a service bill, and ChatGPT picks up every folder under
   `skills/` in the ZIP, so the build drops `billing-handoff` and the main skill's billing
   row. The ChatGPT listing text in `plugin.json` doesn't mention billing.
-- Before submitting, the listing still needs a demo video, and the
-  domain-check token served at
-  `https://mcp.answeringservicecare.com/.well-known/openai-apps-challenge`.
-  See the ChatGPT review set in [TEST-CASES.md](TEST-CASES.md).
-- `mcp.json` relies on sign-in discovery. Confirm the client registration
-  method and callback URLs against the live server before publishing; never
-  put secrets, scopes or token URLs in the manifests.
+- The build adds ChatGPT's general business scope to each customer workflow
+  except setup, including skills that can be invoked without the router.
+  Keep examples fictional and avoid patient information and clinical tasks.
+- Before submitting, verify the demo video and domain challenge in the portal.
+  `mcp.json` names the public authorization, token and registration endpoints
+  for dynamic client registration. Verify these and the callback URLs before
+  publishing. Never include credentials, access tokens or private keys.
 
 ## Checks
 
