@@ -151,6 +151,8 @@ def check_directory_folder():
 
 
 def check_workflows(skill):
+    assert EXPECTED_ENDPOINT in skill("setup")
+    assert "https://answeringservicecare.com/mcp" not in skill("setup")
     calendar = skill("oncall-changes")
     assert "Preview an on-call schedule" in calendar
     assert "preview saves nothing and sends no notifications" in calendar
