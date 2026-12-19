@@ -48,5 +48,11 @@
 - [ ] Legal sign-off on health data: OpenAI lists PHI as restricted data.
 - [ ] Prepare five positive and three negative cases (see TEST-CASES.md),
       a demo, and reviewer credentials delivered only through approved channels.
+- [ ] Reviewer login: an email and password on a demo account with sample
+      data and client AI on, with no two-factor sign-in. The sign-in page
+      offers only email and password or Google, Apple and Microsoft, so a
+      magic link or email code cannot be used (ChatGPT review rejected 1.3.7
+      for this under guideline 1.4). Sign in with it in a private window
+      before every submission.
 - [ ] Obtain each platform's separate approval before claiming publication.
 - [x] The earlier Claude-only draft in agent-skills was closed without merging.

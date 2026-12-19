@@ -86,6 +86,12 @@ single test login, so its review set differs. The cases below are the ones in
 imports with the ZIP. Use a test account with non-medical sample data and no
 two-factor sign-in.
 
+Give the reviewer an email and password, never a magic link or email code:
+the sign-in page has no such option, and registering asks for an account
+number the reviewer does not have. In the portal's test-credentials notes,
+say to sign in with Email Address and Password on the first screen and not
+with Google, Apple or Microsoft. Test the login in a private window first.
+
 Positive:
 
 1. "What needs my attention today? Include messages and To Dos." Unacknowledged
