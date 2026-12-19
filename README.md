@@ -9,8 +9,12 @@ who's on call, and make the changes your login allows.
 - **Catch up on messages.** See what needs action first, add or delete a note,
   mark a message read or unread, acknowledge it, change its status, or add a
   new message.
-- **Follow up.** See your open To Dos, set one up (a call, text or email, now or
-  on a schedule), delete one, or find out why a follow-up didn't go out.
+- **Follow up.** Schedule a text, email or human callback. Eligible accounts
+  can also use their configured AI assistant to call. Confirm the recipient,
+  content or call purpose, timing and usage costs before each follow-up.
+- **Preview an on-call schedule.** See the shifts, backup order and delivery
+  methods without changing coverage or notifying anyone. Approve each single
+  shift change separately. You can review a whole list of new shifts together.
 - **Check and change who's on call.** See who's on call tonight and who backs
   them up. If your login has **Oncall Calendar Management** access, cover time
   off, swap or move shifts, add a month of shifts at once, change escalation
@@ -25,7 +29,7 @@ who's on call, and make the changes your login allows.
   balance and get a secure link to pay in the Client Portal.
 
 Try asking: "What came in overnight that needs action?", "Who's on call
-tonight?" or "Move Saturday's shift from Dr. Lee to Dr. Patel."
+tonight?" or "Preview weekend coverage with maintenance first and the property manager as backup."
 
 When using the full guided plugin, review the proposed action and confirm it before changes are made. **A standalone MCP connection may not provide this protection**; see the MCP-only safety warning below.
 
@@ -158,9 +162,9 @@ Then follow Gemini CLI's authorization instructions. For **Codex, Cursor and oth
 |---|---|
 | `answering-service-care` | Picks the right skill for a request, and the order when a job needs several |
 | `setup` | Connects your account and checks what your login can reach |
-| `message-triage` | Separates the messages that need action now from the ones that can wait, acknowledges them, and records notes |
-| `follow-ups` | Lists, adds and closes To Dos, and finds out why a follow-up or callback didn't happen |
-| `oncall-changes` | Covers time off, swaps or moves shifts, adds many shifts at once, manages escalation levels, and answers who's on call |
+| `message-triage` | Reviews recorded urgency, callback deadlines and acknowledgment status, then helps with notes and updates |
+| `follow-ups` | Reviews, schedules and cancels texts, emails, human callbacks and eligible AI calls. Checks missed follow-ups |
+| `oncall-changes` | Previews coverage for any team, confirms individual shift changes, adds new shifts in batches and manages escalation levels |
 | `contact-delivery` | Updates how on-call people are reached: numbers, texts, email |
 | `message-delivery` | Traces a message that didn't arrive and finds the cause |
 | `coverage-check` | Finds gaps in upcoming on-call coverage |
@@ -168,9 +172,9 @@ Then follow Gemini CLI's authorization instructions. For **Codex, Cursor and oth
 | `billing-handoff` | Shows your balance and the secure link to pay in the Client Portal (Claude only) |
 
 The connector enforces who may see and change what, with or without this plugin.
-Asking for a yes before each change comes from these skills and your AI app's own
-approval prompts, not from the connector, so keep your app's approval prompts on when
-you use the connector without the plugin.
+Keep your AI app's approval prompts enabled. The skills ask you to review
+changes, and compatible connectors can show a separate confirmation form
+for sensitive actions. Check your app's behavior before allowing writes.
 
 ## Help
 

@@ -2,15 +2,13 @@
 
 Connector address: `https://mcp.answeringservicecare.com/api/v2/mcp`
 
-This page documents every tool the connector offers, for the people who use it and for
-AI directory reviewers. Each tool is classified as:
+This guide covers common customer tools. Availability depends on the connected
+server and your permissions. Check the tool list for your account.
 
 - **Read**: returns information and changes nothing.
 - **Write**: changes data in a routine, recoverable way.
 - **Sensitive write**: sends a real call, text or email, changes who receives urgent
   calls, or deletes something permanently. Your AI app should ask you to approve each one.
-
-64 tools: 37 read, 6 write, 21 sensitive write.
 
 ## Sign-in and permissions
 
@@ -47,7 +45,7 @@ AI directory reviewers. Each tool is classified as:
 | `update_message` | Change a message's read flag or status (delivered, archived, acknowledged). | Sensitive write | Account member | Acknowledging stops escalation; a message cannot go back to new |
 | `create_message` | Add a message to a line, for example a test alert. | Sensitive write | Account member | Delivered to the line's on-call contacts like a real message |
 | `list_to_dos` | List scheduled follow-up To Dos. | Read | Account member | None |
-| `create_to_do` | Schedule a follow-up call, text or email, once or on a repeating schedule. | Sensitive write | Account member | Sends real calls, texts or emails at the scheduled times |
+| `create_to_do` | Confirm and schedule a text, email, human callback or eligible AI call. | Sensitive write | Account member | Sends real calls, texts or emails at the scheduled times |
 | `delete_to_do` | Delete a scheduled To Do. | Sensitive write | Account member | Permanent; future sends are cancelled |
 | `list_accounts` | List the accounts your login belongs to. | Read | Account member | None |
 | `search_accounts` | Search the accounts your login belongs to. | Read | Account member | None |
@@ -74,7 +72,7 @@ AI directory reviewers. Each tool is classified as:
 | `list_delivery_methods` | List how an on-call contact is reached (call, text, email). | Read | Account member | None |
 | `get_delivery_method` | Get one delivery method. | Read | Account member | None |
 | `list_delivery_method_reference_data` | Look up valid options before changing a delivery method. | Read | Account member | None |
-| `build_on_call_calendar` | Draft a complete on-call calendar from a plain description. Saves nothing. | Read | Account member | None; returns a plan to review |
+| `build_on_call_calendar` | Preview an on-call schedule. Saves nothing and sends no notifications. | Read | Account member | None; returns a plan to review |
 | `create_calendar_contact` | Add an on-call contact to a line. | Write | Calendar Management access | Not on call until given a shift |
 | `update_calendar_contact` | Edit an on-call contact's details. | Write | Calendar Management access | Changes the contact record |
 | `create_delivery_method` | Add a way to reach an on-call contact. | Sensitive write | Calendar Management access | Changes who receives alerts and how |
@@ -82,7 +80,9 @@ AI directory reviewers. Each tool is classified as:
 | `delete_delivery_method` | Remove a way to reach an on-call contact. | Sensitive write | Calendar Management access | Permanent; the contact may stop receiving alerts |
 | `delete_calendar_contact` | Remove an on-call contact. | Sensitive write | Calendar Management access | Permanent; removes them from coverage |
 | `merge_phone_calendar_contacts` | Merge duplicate on-call contacts into one. | Sensitive write | Calendar Management access | Permanent |
-| `create_calendar_event` | Add an on-call shift. | Sensitive write | Calendar Management access | Changes who receives urgent calls |
+| `preview_calendar_events` | Check a list of proposed shifts by date and level. | Read | Account member | Preview only. Saving is a separate action |
+| `create_calendar_events` | Add an approved list of new shifts. | Sensitive write | Calendar Management access | Adds shifts without editing existing series |
+| `create_calendar_event` | Add a shift, detach one date or resize a recurring occurrence. Approve each call separately. | Sensitive write | Calendar Management access | Can change an existing series and who receives calls |
 | `update_calendar_event` | Change an on-call shift. | Sensitive write | Calendar Management access | Changes who receives urgent calls |
 | `copy_calendar_event` | Copy an on-call shift to another time or level. | Sensitive write | Calendar Management access | Changes who receives urgent calls |
 | `delete_calendar_event` | Delete an on-call shift. | Sensitive write | Calendar Management access | Permanent; may leave a gap in coverage |
