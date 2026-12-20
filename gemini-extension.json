@@ -1,6 +1,6 @@
 {
   "name": "answering-service-care",
-  "version": "1.3.9",
+  "version": "1.5.0",
   "description": "Read-only access to your Answering Service Care messages, To Dos and on-call schedules, with your own Client Portal login.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
