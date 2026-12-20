@@ -11,7 +11,7 @@
     {
       "name": "answering-service-care",
       "source": "./plugins/answering-service-care",
-      "description": "Check your Answering Service Care messages, schedule follow-up texts, emails and human callbacks, place single AI calls you approve one at a time, preview and update on-call coverage, and see your balance with a secure link to pay in the Client Portal. Each AI call opens by saying an AI is calling for you.",
+      "description": "Your Answering Service Care account, right in Claude. Catch up on messages, schedule follow-up texts, emails and callbacks from our team, keep on-call coverage up to date, and get a secure link to pay your balance in the Client Portal. Eligible accounts can also have their AI assistant place one call at a time, each one approved by you. Every AI call begins by saying an AI is calling on your behalf.",
       "version": "1.3.9",
       "author": {
         "name": "Answering Service Care",

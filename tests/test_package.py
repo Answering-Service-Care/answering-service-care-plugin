@@ -169,8 +169,9 @@ def check_workflows(skill):
     assert "Never give it a repeating schedule, never add AI calls from a list" in follow
     assert "approves by itself" in follow
     manifest = read_json(PLUGIN_DIR / ".claude-plugin" / "plugin.json")
-    assert "Each AI call opens by saying an AI is calling for you." in manifest["description"]
-    assert "never on a repeating schedule or from a list" in (ROOT / "docs" / "TOOLS.md").read_text(encoding="utf-8")
+    assert "Every AI call begins by saying an AI is calling on your behalf." in manifest["description"]
+    assert "Through this plugin, an AI call goes to one number" in (ROOT / "docs" / "TOOLS.md").read_text(encoding="utf-8")
+    assert "Through this plugin, AI calls are placed one at a time" in (ROOT / "plugin.json").read_text(encoding="utf-8")
     for word in ("campaign", "bulk calling", "call list"):
         assert word not in manifest["description"].lower(), word
     assert "service explicitly flagged as urgent" in skill("message-triage")

@@ -28,8 +28,9 @@ next send and time zone. Limit personal details to what the user needs.
    it, ask whether they want a person or an AI assistant. Never switch
    between them without a new decision and confirmation. If the user asks
    for AI calls to several numbers, on a repeating schedule, from a list or
-   as a campaign, say that AI calls are placed one at a time with their
-   approval for each, and offer a human callback or a text instead.
+   as a campaign, say that through this plugin AI calls are placed one at a
+   time with their approval for each, and offer a human callback or a text
+   instead.
 2. Confirm the recipient and the channel details below. Use only verified
    sending numbers, addresses and assistants on this account.
 3. Confirm the schedule and time zone. The options are now, set times today
