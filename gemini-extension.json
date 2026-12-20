@@ -1,0 +1,50 @@
+{
+  "name": "answering-service-care",
+  "version": "1.3.9",
+  "description": "Read-only access to your Answering Service Care messages, To Dos and on-call schedules, with your own Client Portal login.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "answering-service-care": {
+      "httpUrl": "https://mcp.answeringservicecare.com/api/v2/mcp",
+      "includeTools": [
+        "list_messages",
+        "list_recent_messages",
+        "search_messages",
+        "get_message_by_short_code",
+        "list_message_activities",
+        "list_message_notes",
+        "list_message_call_recording",
+        "list_to_dos",
+        "list_accounts",
+        "search_accounts",
+        "get_account",
+        "list_account_phones",
+        "get_account_phone",
+        "list_account_user_access",
+        "list_account_contacts",
+        "search_account_contacts",
+        "get_account_contact",
+        "list_account_contacts_alphabetical_index_count",
+        "list_account_contacts_alphabetical_index_bucket",
+        "list_phone_events_on_call",
+        "list_escalation_levels",
+        "get_escalation_level",
+        "list_escalation_level_dependents",
+        "list_escalation_level_reference_data",
+        "list_calendar_events",
+        "get_calendar_event",
+        "list_calendar_event_reference_data",
+        "list_calendar_contacts",
+        "get_calendar_contact",
+        "list_calendar_contact_reference_data",
+        "list_delivery_methods",
+        "get_delivery_method",
+        "list_delivery_method_reference_data",
+        "build_on_call_calendar",
+        "preview_calendar_events",
+        "search_resources",
+        "read_resource_page"
+      ]
+    }
+  }
+}
