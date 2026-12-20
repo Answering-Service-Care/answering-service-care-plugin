@@ -2,7 +2,9 @@
 
 For Answering Service Care customers. Connect Claude to your account with your own
 Client Portal login, then ask about your messages, To Dos and who's on call, and make
-the changes your login allows.
+the changes your login allows. Eligible accounts can also have their AI assistant make a
+call for you. Through this plugin, AI calls are placed one at a time, each with your
+approval, and every AI call begins by saying an AI is calling on your behalf.
 
 Try asking: "What came in overnight that needs action?", "Who's on call tonight?" or
 "Preview weekend coverage with maintenance first and the property manager as backup."

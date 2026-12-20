@@ -5,7 +5,7 @@
     "email": "success@answeringservicecare.com"
   },
   "metadata": {
-    "description": "The Answering Service Care customer plugin for Claude: your messages, follow-up To Dos and on-call coverage, with your own Client Portal login."
+    "description": "The Answering Service Care plugin for Claude: your messages, follow-ups and on-call coverage, with your own Client Portal login. Through this plugin, AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf."
   },
   "plugins": [
     {
