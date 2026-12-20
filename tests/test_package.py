@@ -164,6 +164,15 @@ def check_workflows(skill):
     assert "Omit `instructions`" in follow and "`variables`" in follow
     assert "explicit approval before each `create_to_do`" in follow
     assert "Never switch" in follow and "configured assistant" in follow
+    # Claude directory policy: AI calls are single, user-approved and announced.
+    assert "an AI is calling for the user's business" in follow
+    assert "Never give it a repeating schedule, never add AI calls from a list" in follow
+    assert "approves by itself" in follow
+    manifest = read_json(PLUGIN_DIR / ".claude-plugin" / "plugin.json")
+    assert "Each AI call opens by saying an AI is calling for you." in manifest["description"]
+    assert "never on a repeating schedule or from a list" in (ROOT / "docs" / "TOOLS.md").read_text(encoding="utf-8")
+    for word in ("campaign", "bulk calling", "call list"):
+        assert word not in manifest["description"].lower(), word
     assert "service explicitly flagged as urgent" in skill("message-triage")
 
 

@@ -45,7 +45,7 @@ server and your permissions. Check the tool list for your account.
 | `update_message` | Change a message's read flag or status (delivered, archived, acknowledged). | Sensitive write | Account member | Acknowledging stops escalation; a message cannot go back to new |
 | `create_message` | Add a message to a line, for example a test alert. | Sensitive write | Account member | Delivered to the line's on-call contacts like a real message |
 | `list_to_dos` | List scheduled follow-up To Dos. | Read | Account member | None |
-| `create_to_do` | Confirm and schedule a text, email, human callback or eligible AI call. | Sensitive write | Account member | Sends real calls, texts or emails at the scheduled times |
+| `create_to_do` | Confirm and schedule a text, email or human callback, or place one AI call that the user approves by itself. An AI call goes to one number, now or once at a set time today, never on a repeating schedule or from a list, and opens by saying an AI is calling for the user's business. | Sensitive write | Account member | Sends real calls, texts or emails at the scheduled times |
 | `delete_to_do` | Delete a scheduled To Do. | Sensitive write | Account member | Permanent; future sends are cancelled |
 | `list_accounts` | List the accounts your login belongs to. | Read | Account member | None |
 | `search_accounts` | Search the accounts your login belongs to. | Read | Account member | None |

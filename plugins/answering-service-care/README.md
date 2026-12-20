@@ -19,7 +19,7 @@ Try asking: "What came in overnight that needs action?", "Who's on call tonight?
 | `answering-service-care` | Picks the right skill for a request, and the order when a job needs several |
 | `setup` | Connects your account and checks what your login can reach |
 | `message-triage` | Reviews recorded urgency, callback deadlines and acknowledgment status, then helps with notes and updates |
-| `follow-ups` | Reviews, schedules and cancels texts, emails, human callbacks and eligible AI calls. Checks missed follow-ups |
+| `follow-ups` | Reviews, schedules and cancels texts, emails and human callbacks, and places single AI calls you approve one at a time, each opening by saying an AI is calling for you. Checks missed follow-ups |
 | `oncall-changes` | Previews coverage for any team, confirms individual shift changes, adds new shifts in batches and manages escalation levels |
 | `contact-delivery` | Updates how on-call people are reached: numbers, texts, email |
 | `message-delivery` | Traces a message that didn't arrive and finds the cause |

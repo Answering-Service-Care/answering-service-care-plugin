@@ -1,12 +1,19 @@
 ---
 name: follow-ups
-description: Review, schedule, cancel or troubleshoot follow-up To Dos for texts, emails, human callbacks and outbound AI calls on eligible accounts. Use for open reminders, callback requests and missed follow-ups.
+description: Review, schedule, cancel or troubleshoot follow-up To Dos for texts, emails and human callbacks, and place one user-approved AI call at a time on eligible accounts. Each AI call opens by saying an AI is calling for the user. Use for open reminders, callback requests and missed follow-ups.
 ---
 
 # Follow-ups and callbacks
 
 A To Do can contact a real person immediately or on a schedule. A request
 to draft, preview or test something never authorizes a send.
+
+An AI call is different from a text, email or human callback. It is always
+one call, to one number, that the user asks for or approves by itself. It
+runs right away or once at a set time later today, never on a repeating
+schedule, never from a list, spreadsheet or campaign, and never without the
+user approving that call. Each AI call opens by saying that an AI is calling
+for the user's business.
 
 ## What's open
 
@@ -19,20 +26,26 @@ next send and time zone. Limit personal details to what the user needs.
 1. Verify the account and line using `get_account`. Check `list_to_dos` for
    duplicates. If the user says "call" without specifying who should place
    it, ask whether they want a person or an AI assistant. Never switch
-   between them without a new decision and confirmation.
+   between them without a new decision and confirmation. If the user asks
+   for AI calls to several numbers, on a repeating schedule, from a list or
+   as a campaign, say that AI calls are placed one at a time with their
+   approval for each, and offer a human callback or a text instead.
 2. Confirm the recipient and the channel details below. Use only verified
    sending numbers, addresses and assistants on this account.
 3. Confirm the schedule and time zone. The options are now, set times today
-   or a repeating schedule. A single future date is unsupported. Never turn
-   it into a recurring reminder. For weekly schedules specify weekdays. For
+   or a repeating schedule. An AI call takes only now or one set time
+   today. A single future date is unsupported. Never turn it into a
+   recurring reminder. For weekly schedules specify weekdays. For
    monthly schedules specify the dates or the week and weekday, such as
    "second Tuesday". A bare weekday means every such weekday. Confirm the
    interval and first send, including for a schedule like every six months.
 4. Show the line, sender, recipient and full destination, delivery type,
    exact message or call purpose, schedule, first send, time zone and usage
    costs. Include the human instructions or the AI assistant and approved
-   variables. Get explicit approval before each `create_to_do` call, even
-   for a list. If anything changes, show the revision and ask again.
+   variables. For an AI call, also say that it opens by saying an AI is
+   calling for the business. Get explicit approval before each `create_to_do`
+   call, even for a list of texts or emails. If anything changes, show the
+   revision and ask again.
 5. Submit once. Check the response and `list_to_dos`. Convert any returned
    UTC next occurrence to the confirmed time zone. Report exactly what was
    saved or queued. A saved To Do does not prove delivery. If the result
@@ -49,8 +62,15 @@ next send and time zone. Limit personal details to what the user needs.
   should do in `instructions`. For a related message use its short code
   and include only details needed to place the call.
 - **AI callback** (`ai_outbound_call`) requires an enabled account and a
-  configured assistant. Use the phone number in `contact`. The assistant
-  follows its configured prompt. Omit `instructions`. Use only approved
+  configured assistant. It is one call to one phone number in `contact`,
+  now or once at a set time today, with the user's approval for that call.
+  Never give it a repeating schedule, never add AI calls from a list and
+  never place one the user hasn't approved by itself. The call opens by
+  saying that an AI is calling for the user's business. Only use an
+  assistant whose opening says this. If you can't confirm that it does,
+  don't place the call: offer a human callback, and say the account manager
+  can update the assistant's opening. The assistant follows its configured
+  prompt. Omit `instructions`. Use only approved
   snake_case `variables` supported by that prompt. Omit `ai_assistant_id`
   for the line's default. Only override it with a verified remote assistant
   ID for this account. If a requested assistant or feature is unavailable,
@@ -58,8 +78,9 @@ next send and time zone. Limit personal details to what the user needs.
 
 Every run counts toward usage. AI calls also use AI minutes. Explain any
 requested answering machine detection charges and confirm whether to leave
-a message or hang up. Never enable extra options by default. For an authorized
-AI billing reminder, use `billing_reference` only on an eligible collector
+a message or hang up. Never enable extra options by default. An AI billing
+reminder is one AI call like any other, approved by itself. For it, use
+`billing_reference` only on an eligible collector
 account with a verified reference for an existing balance. Never invent a
 reference, put it in `variables` or collect payment details in chat.
 

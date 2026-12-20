@@ -24,6 +24,8 @@
 - [ ] Confirm missing Billing permission denies balance/payment URLs.
 - [ ] Confirm allowed billing returns only the exact backend secure payment URL.
 - [ ] Confirm no card/bank collection or payment execution in AI chat.
+- [ ] Confirm AI calls stay single, user-approved and never repeating or from a list,
+      and that the listing and tool text say each AI call opens by saying an AI is calling.
 - [ ] Confirm consequences and explicit confirmation before writes.
 - [ ] Validate messages, follow-ups, schedules, contact delivery and billing.
 - [ ] Verify separate Client AI MCP tools before adding any AI management skills.
