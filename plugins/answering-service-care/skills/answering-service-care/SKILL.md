@@ -18,7 +18,7 @@ customer portal; never assume availability or improvise privileged access.
 | Set up the ASC customer connection | `setup` |
 | Catch up on messages and list those marked urgent by the service | `message-triage` |
 | Acknowledge or update messages, add notes, read a message's history | `message-triage` |
-| See, add or close To Dos for texts, emails, human or AI calls, or investigate a missed follow-up | `follow-ups` |
+| See, add or close To Dos for texts, emails or human calls, place one approved AI call, or investigate a missed follow-up | `follow-ups` |
 | Preview an on-call schedule, check coverage tonight, cover time off, swap or move a shift | `oncall-changes` |
 | Add many shifts at once, or set the line's standard shift times | `oncall-changes` |
 | See, add, edit or copy escalation levels | `oncall-changes` |

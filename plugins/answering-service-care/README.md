@@ -2,7 +2,9 @@
 
 For Answering Service Care customers. Connect Claude to your account with your own
 Client Portal login, then ask about your messages, To Dos and who's on call, and make
-the changes your login allows.
+the changes your login allows. Eligible accounts can also have their AI assistant make a
+call for you. Through this plugin, AI calls are placed one at a time, each with your
+approval, and every AI call begins by saying an AI is calling on your behalf.
 
 Try asking: "What came in overnight that needs action?", "Who's on call tonight?" or
 "Preview weekend coverage with maintenance first and the property manager as backup."
@@ -19,7 +21,7 @@ Try asking: "What came in overnight that needs action?", "Who's on call tonight?
 | `answering-service-care` | Picks the right skill for a request, and the order when a job needs several |
 | `setup` | Connects your account and checks what your login can reach |
 | `message-triage` | Reviews recorded urgency, callback deadlines and acknowledgment status, then helps with notes and updates |
-| `follow-ups` | Reviews, schedules and cancels texts, emails, human callbacks and eligible AI calls. Checks missed follow-ups |
+| `follow-ups` | Schedules, reviews and cancels follow-up texts, emails and callbacks from our team, and checks on any that were missed. Places single AI calls you approve one at a time. Every AI call begins by saying an AI is calling on your behalf |
 | `oncall-changes` | Previews coverage for any team, confirms individual shift changes, adds new shifts in batches and manages escalation levels |
 | `contact-delivery` | Updates how on-call people are reached: numbers, texts, email |
 | `message-delivery` | Traces a message that didn't arrive and finds the cause |

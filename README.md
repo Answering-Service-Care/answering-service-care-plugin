@@ -9,9 +9,12 @@ who's on call, and make the changes your login allows.
 - **Catch up on messages.** See what needs action first, add or delete a note,
   mark a message read or unread, acknowledge it, change its status, or add a
   new message.
-- **Follow up.** Schedule a text, email or human callback. Eligible accounts
-  can also use their configured AI assistant to call. Confirm the recipient,
-  content or call purpose, timing and usage costs before each follow-up.
+- **Follow up.** Schedule a text, email or callback from our team, once or
+  on a schedule that suits you. Eligible accounts can also have their AI
+  assistant make a call for you. Through this plugin, AI calls are placed one
+  at a time, to one number, each with your approval, and every AI call begins
+  by saying an AI is calling on your behalf. You review the recipient, message or call purpose, timing and
+  usage costs before anything goes out.
 - **Preview an on-call schedule.** See the shifts, backup order and delivery
   methods without changing coverage or notifying anyone. Approve each single
   shift change separately. You can review a whole list of new shifts together.
@@ -163,7 +166,7 @@ Then follow Gemini CLI's authorization instructions. For **Codex, Cursor and oth
 | `answering-service-care` | Picks the right skill for a request, and the order when a job needs several |
 | `setup` | Connects your account and checks what your login can reach |
 | `message-triage` | Reviews recorded urgency, callback deadlines and acknowledgment status, then helps with notes and updates |
-| `follow-ups` | Reviews, schedules and cancels texts, emails, human callbacks and eligible AI calls. Checks missed follow-ups |
+| `follow-ups` | Schedules, reviews and cancels follow-up texts, emails and callbacks from our team, and checks on any that were missed. Places single AI calls you approve one at a time. Every AI call begins by saying an AI is calling on your behalf |
 | `oncall-changes` | Previews coverage for any team, confirms individual shift changes, adds new shifts in batches and manages escalation levels |
 | `contact-delivery` | Updates how on-call people are reached: numbers, texts, email |
 | `message-delivery` | Traces a message that didn't arrive and finds the cause |

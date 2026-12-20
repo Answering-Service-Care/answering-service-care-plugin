@@ -5,14 +5,14 @@
     "email": "success@answeringservicecare.com"
   },
   "metadata": {
-    "description": "The Answering Service Care customer plugin for Claude: your messages, follow-up To Dos and on-call coverage, with your own Client Portal login."
+    "description": "The Answering Service Care plugin for Claude: your messages, follow-ups and on-call coverage, with your own Client Portal login. Through this plugin, AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf."
   },
   "plugins": [
     {
       "name": "answering-service-care",
       "source": "./plugins/answering-service-care",
-      "description": "Check your Answering Service Care messages, schedule follow-ups including human and eligible AI calls, preview and update on-call coverage, and see your balance with a secure link to pay in the Client Portal.",
-      "version": "1.3.8",
+      "description": "Your Answering Service Care account, right in Claude. Catch up on messages, schedule follow-up texts, emails and callbacks from our team, keep on-call coverage up to date, and get a secure link to pay your balance in the Client Portal. Eligible accounts can also have their AI assistant place one call at a time, each one approved by you. Every AI call begins by saying an AI is calling on your behalf.",
+      "version": "1.3.9",
       "author": {
         "name": "Answering Service Care",
         "url": "https://answeringservicecare.com/"

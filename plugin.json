@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "answering-service-care",
-  "version": "1.3.8",
-  "description": "Your Answering Service Care messages, follow-up To Dos, on-call schedules and how contacts are reached, with your own Client Portal login.",
+  "version": "1.3.9",
+  "description": "Your Answering Service Care messages, follow-ups, on-call schedules and how contacts are reached, with your own Client Portal login. Through this plugin, AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf.",
   "author": {
     "name": "Answering Service Care",
     "url": "https://answeringservicecare.com/"
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "Answering Service Care",
         "shortDescription": "Messages and on-call coverage",
-        "longDescription": "Answering Service Care answers calls for your business around the clock. This plugin lets ChatGPT work with your Answering Service Care account, so you can ask about your service the way you'd ask a colleague.\n\nWhat you can do:\n- Review business messages, see which ones your answering service marked urgent, and add a note after you follow up.\n- Review and schedule follow-up texts, emails and human callbacks. Eligible accounts can also schedule calls from a configured AI assistant.\n- Ask who's on call tonight, including backups, in your line's own time zone, and spot gaps in coverage.\n- Preview an on-call schedule without saving it. Add or change shifts and update how contacts receive messages.\n\nHow it works:\n- You sign in with your own Client Portal login. ChatGPT sees only the accounts that login can see.\n- Review the recipient, content or call purpose, and timing before each follow-up. Approve each individual shift change separately.\n- Changing the on-call schedule needs Calendar Management access on the account.\n\nUse this plugin for general business operations only. It does not support healthcare workflows or handling patient information. Messages can include personal details your callers share. Review ChatGPT's answers before you act on them. You can disconnect at any time in ChatGPT's settings.",
+        "longDescription": "Answering Service Care answers calls for your business around the clock. This plugin lets ChatGPT work with your Answering Service Care account, so you can ask about your service the way you'd ask a colleague.\n\nWhat you can do:\n- Review business messages, see which ones your answering service marked urgent, and add a note after you follow up.\n- Schedule follow-up texts, emails and callbacks from our team. Eligible accounts can also have their AI assistant place a single call, one at a time, with your approval for each. Every AI call begins by saying an AI is calling on your behalf.\n- Ask who's on call tonight, including backups, in your line's own time zone, and spot gaps in coverage.\n- Preview an on-call schedule without saving it. Add or change shifts and update how contacts receive messages.\n\nHow it works:\n- You sign in with your own Client Portal login. ChatGPT sees only the accounts that login can see.\n- You review the recipient, message or call purpose, and timing before each follow-up goes out. Through this plugin, AI calls are placed one at a time, each with your approval.\n- You approve each shift change separately.\n- Changing the on-call schedule needs Calendar Management access on the account.\n\nUse this plugin for general business operations only. It does not support healthcare workflows or handling patient information. Messages can include personal details your callers share. Review ChatGPT's answers before you act on them. You can disconnect at any time in ChatGPT's settings.",
         "developerName": "Answering Service Care",
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
@@ -96,7 +96,7 @@
         "commerce_description": "This plugin doesn't sell products or take payments."
       },
       "publication": {
-        "release_notes": "Preview on-call schedules without changing coverage. Review each shift change separately and confirm the details of human or AI callbacks before scheduling."
+        "release_notes": "You can now preview an on-call schedule before anything changes, approve each shift change separately, and review every callback before it is scheduled. AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf."
       }
     }
   }
