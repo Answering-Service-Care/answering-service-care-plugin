@@ -30,8 +30,12 @@
         "composerIcon": "./assets/logo.png",
         "category": "Productivity",
         "capabilities": [
-          "Read",
-          "Write"
+          "Review messages",
+          "Check who is on call",
+          "Find coverage gaps",
+          "Schedule follow-ups",
+          "Update on-call shifts",
+          "Update how contacts are reached"
         ],
         "websiteURL": "https://answeringservicecare.com/",
         "supportURL": "https://answeringservicecare.com/contact-us/",
@@ -41,7 +45,8 @@
           "Show me the messages I need to follow up on today.",
           "Who is on call for my line tonight?",
           "Which To Dos are still open on my account?"
-        ]
+        ],
+        "brandColor": "#2F7FB8"
       },
       "review": {
         "test_cases": {
@@ -96,7 +101,10 @@
         "commerce_description": "This plugin doesn't sell products or take payments."
       },
       "publication": {
-        "release_notes": "You can now preview an on-call schedule before anything changes, approve each shift change separately, and review every callback before it is scheduled. AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf."
+        "countries": [
+          "US"
+        ],
+        "release_notes": "First release for ChatGPT. Review your messages, see who is on call and find coverage gaps, schedule follow-up texts, emails and callbacks, and update on-call shifts and how contacts are reached. Every change waits for your approval. AI calls are placed one at a time with your approval, and every AI call begins by saying an AI is calling on your behalf."
       }
     }
   }

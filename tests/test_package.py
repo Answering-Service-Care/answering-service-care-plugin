@@ -56,7 +56,9 @@ def check():
     assert pmcp["$schema"].endswith("mcp.schema.json")
     assert portable["repository"].endswith("/answering-service-care-plugin")
     assert portable["extensions"]["com.openai"]["onboardingSkill"] == "./skills/setup/SKILL.md"
-    assert portable["extensions"]["com.openai"]["interface"]["capabilities"] == ["Read", "Write"]
+    caps = portable["extensions"]["com.openai"]["interface"]["capabilities"]
+    assert caps and len(caps) <= 20 and all(len(c) <= 120 for c in caps)
+    assert portable["extensions"]["com.openai"]["publication"]["countries"] == ["US"]
 
     for cfg in (cmcp, pmcp):
         servers = cfg["mcpServers"]
