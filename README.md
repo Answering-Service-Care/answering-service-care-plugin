@@ -109,6 +109,16 @@ For current ASC-specific walkthroughs, see the [ChatGPT setup guide](https://ans
 
 [Google's custom-app instructions](https://support.google.com/gemini/answer/17209137)
 
+### Gemini CLI: read-only extension
+
+Gemini CLI can install this repository as an extension. It connects to the same
+connector with your Client Portal login and loads only the tools that read
+information, so it can't send anything or change coverage:
+
+```text
+gemini extensions install https://github.com/Answering-Service-Care/answering-service-care-plugin
+```
+
 ### Other assistants (technical setup)
 
 For **Claude Code**, install the complete plugin from its marketplace:

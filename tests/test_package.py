@@ -129,6 +129,7 @@ def check():
                 assert "answeringservicecare.com/mcp" not in data
     check_chatgpt_package()
     check_directory_folder()
+    check_gemini_extension()
     print("PASS: manifests, single skill source, endpoint, OAuth, safety checks, ChatGPT package")
 
 
@@ -150,6 +151,25 @@ def check_directory_folder():
     assert (PLUGIN_DIR / "LICENSE").read_text(encoding="utf-8") == (ROOT / "LICENSE").read_text(encoding="utf-8")
     assert not (ROOT / ".claude-plugin" / "plugin.json").exists(), "Claude manifest lives in the plugin folder"
     assert not (ROOT / ".mcp.json").exists(), "Claude connector config lives in the plugin folder"
+
+
+def check_gemini_extension():
+    # Gemini CLI loads the MCP server without the plugin's confirmation skills, so the
+    # extension is read-only: it may list only tools TOOLS.md classes as Read, and no
+    # billing tool.
+    ext = read_json("gemini-extension.json")
+    assert ext["name"] == EXPECTED_NAME
+    assert ext["version"] == read_json("plugin.json")["version"], "Gemini extension version"
+    assert ext["contextFileName"] == "GEMINI.md" and (ROOT / "GEMINI.md").is_file()
+    assert list(ext["mcpServers"]) == [EXPECTED_NAME]
+    server = ext["mcpServers"][EXPECTED_NAME]
+    assert server["httpUrl"] == EXPECTED_ENDPOINT
+    tools_md = (ROOT / "docs" / "TOOLS.md").read_text(encoding="utf-8")
+    read_tools = set(re.findall(r"(?m)^\| `([a-z_]+)` \|[^\n]*\| Read \|", tools_md))
+    assert server["includeTools"], "Gemini extension needs a read-only allowlist"
+    for tool in server["includeTools"]:
+        assert tool in read_tools, f"{tool} is not a Read tool"
+        assert "billing" not in tool, tool
 
 
 def check_workflows(skill):
