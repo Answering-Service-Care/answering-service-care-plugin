@@ -97,3 +97,17 @@ available. Retire it, or any other old `io.github.Answering-Service-Care` entry,
 **Retire an old MCP Registry entry** from the Actions tab. That workflow signs in
 with GitHub's own identity token, which is what published the old entry; a
 personal `mcp-publisher login github` gets a 403 for org entries.
+
+
+## Gemini CLI
+
+`gemini-extension.json` and `GEMINI.md` at the repository root make this
+repository a Gemini CLI extension. Gemini CLI doesn't load the plugin's skills,
+so the extension is read-only: `includeTools` lists only tools that
+`docs/TOOLS.md` classes as Read (no billing tool), and the offline checks fail
+if a write tool is added. Keep its `version` equal to `plugin.json`'s.
+
+To appear in the Gemini CLI extensions gallery, a maintainer adds the
+`gemini-cli-extension` topic to the repository and publishes a GitHub release
+(for example `v1.3.9`). The gallery picks it up within a day or two. Later
+releases update it.
