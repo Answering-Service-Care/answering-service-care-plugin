@@ -60,7 +60,7 @@ You can use your Client Portal account with supported AI assistants. **Claude ca
 
 Use **your own Client Portal login**. Each person can only see and change what that login is permitted to access. If your Client Portal role includes billing access, you may also be able to view your balance and obtain a **secure payment link** where that tool is supported. Payments are completed in the Client Portal, never inside an AI chat.
 
-**Changes in ChatGPT:** ChatGPT Business, Enterprise and Edu can make the changes your login allows. Check each change before you approve it, and keep confirmations on.
+**Changes in ChatGPT:** ChatGPT Business, Enterprise and Edu can make the changes your login allows. Set ChatGPT to ask before every change and test it first, as the [ChatGPT steps](#chatgpt-connect-through-a-workspace-plugin) below show. Check each change before you approve it.
 
 **Safety for other MCP-only connections:** The guided plugin includes instructions to confirm consequential actions and verify results. A direct MCP connection **does not inherit those instructions**. Until the connecting AI application is configured and tested to require explicit confirmation before calls, SMS, email, on-call changes, task creation/deletion, or other writes, **make only read-only tools available**. If your client cannot enforce a read-only tool allowlist, do **not** connect it to the production customer server; use the full approved plugin or Client Portal instead. The account's role-based permissions still apply, but do not replace confirmation.
 
@@ -90,13 +90,15 @@ If it isn't listed, a **ChatGPT Business, Enterprise or Edu workspace administra
 1. Open **Plugins**, select **+ > Add custom MCP server**.
 2. Set the name to **Answering Service Care** and paste `https://mcp.answeringservicecare.com/api/v2/mcp` as the HTTPS server address.
 3. Configure OAuth sign-in, review the connection warning, then choose **Create as a plugin**.
-4. Review the tools ChatGPT found, then publish to authorized members. Each person can make only the changes their own login allows. ChatGPT may ask you to confirm a change, but don't count on it every time: read what will change before you say yes, and keep confirmations on. Enterprise and Edu admins can also turn off individual tools.
+4. Set ChatGPT to ask before every change. In the plugin's **Permission** setting, choose **Allow read-only tools**: ChatGPT looks things up on its own and asks before it changes anything. Don't choose **Allow low-risk tools** or **Allow all tools**. If you don't see this setting, your workspace's own policy decides when ChatGPT asks, so the next step matters even more.
+5. Test it before you publish. Ask ChatGPT to add a note to one of your messages. Check that it asks you first, and that the note is saved on the right message. If it doesn't ask, don't let it make changes: on Enterprise and Edu, turn off the tools that make changes. On Business, don't publish it, and use Claude or Ask ASC in the Client Portal instead.
+6. Publish to authorized members. Each person can make only the changes their own login allows, and should read what will change before saying yes.
 
 Once available, choose the plugin when composing a message and ask **"Who is on call tonight?"**. A custom MCP plugin exposes the server's tools; importing the separate guided skills requires a compatible plugin distribution process.
 
 For current ASC-specific walkthroughs, see the [ChatGPT setup guide](https://answeringservicecare.com/docs/ai/ask-asc-and-mcp/mcp/chatgpt).
 
-[ChatGPT custom MCP setup](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
+[ChatGPT custom MCP setup](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) · [App permissions in ChatGPT](https://help.openai.com/en/articles/20001495-managing-app-permissions-in-chatgpt) · [Plugins in ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
 ### Gemini: connect with Google
 
