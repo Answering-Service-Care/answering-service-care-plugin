@@ -46,7 +46,7 @@ When using the full guided plugin, review the proposed action and confirm it bef
 
 ## Choose your AI assistant
 
-You can use your Client Portal account with supported AI assistants. **Claude can install the complete guided plugin.** Other compatible apps may connect through MCP, but **MCP alone does not install guided skills or guarantee action confirmations**. For production access, the connector must be approved by your organization, and MCP-only clients must restrict tools to read-only until tested safety controls are in place.
+You can use your Client Portal account with supported AI assistants. **Claude can install the complete guided plugin.** Other compatible apps may connect through MCP, but **MCP alone does not install guided skills or guarantee action confirmations**. For production access, the connector must be approved by your organization, and MCP-only clients other than ChatGPT must restrict tools to read-only until tested safety controls are in place.
 
 | AI assistant | Setup | Availability |
 | --- | --- | --- |
@@ -60,7 +60,9 @@ You can use your Client Portal account with supported AI assistants. **Claude ca
 
 Use **your own Client Portal login**. Each person can only see and change what that login is permitted to access. If your Client Portal role includes billing access, you may also be able to view your balance and obtain a **secure payment link** where that tool is supported. Payments are completed in the Client Portal, never inside an AI chat.
 
-**Safety for MCP-only connections:** The guided plugin includes instructions to confirm consequential actions and verify results. A direct MCP connection **does not inherit those instructions**. Until the connecting AI application is configured and tested to require explicit confirmation before calls, SMS, email, on-call changes, task creation/deletion, or other writes, **make only read-only tools available**. If your client cannot enforce a read-only tool allowlist, do **not** connect it to the production customer server; use the full approved plugin or Client Portal instead. The account's role-based permissions still apply, but do not replace confirmation.
+**Changes in ChatGPT:** ChatGPT Business, Enterprise and Edu can make the changes your login allows. Check each change before you approve it, and keep confirmations on.
+
+**Safety for other MCP-only connections:** The guided plugin includes instructions to confirm consequential actions and verify results. A direct MCP connection **does not inherit those instructions**. Until the connecting AI application is configured and tested to require explicit confirmation before calls, SMS, email, on-call changes, task creation/deletion, or other writes, **make only read-only tools available**. If your client cannot enforce a read-only tool allowlist, do **not** connect it to the production customer server; use the full approved plugin or Client Portal instead. The account's role-based permissions still apply, but do not replace confirmation.
 
 ### Claude: install the full plugin
 
@@ -88,7 +90,7 @@ If it isn't listed, a **ChatGPT Business, Enterprise or Edu workspace administra
 1. Open **Plugins**, select **+ > Add custom MCP server**.
 2. Set the name to **Answering Service Care** and paste `https://mcp.answeringservicecare.com/api/v2/mcp` as the HTTPS server address.
 3. Configure OAuth sign-in, review the connection warning, then choose **Create as a plugin**.
-4. **Allow read-only tools only** for MCP-only installation. Before enabling any write tool, independently test explicit per-action confirmation, appropriate recipients/targets, and readback verification. If the workspace cannot enforce those safeguards, do not expose write tools. Then publish to authorized members.
+4. Review the tools ChatGPT found, then publish to authorized members. Each person can make only the changes their own login allows. ChatGPT may ask you to confirm a change, but don't count on it every time: read what will change before you say yes, and keep confirmations on. Enterprise and Edu admins can also turn off individual tools.
 
 Once available, choose the plugin when composing a message and ask **"Who is on call tonight?"**. A custom MCP plugin exposes the server's tools; importing the separate guided skills requires a compatible plugin distribution process.
 
